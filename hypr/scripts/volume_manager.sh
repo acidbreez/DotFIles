@@ -3,8 +3,8 @@
 iDIR="$HOME/.config/mako/icons"
 
 get_volume(){
-    muted=$(wpctl get-volume 53 | cut -c 15-19)
-    volume=$(wpctl get-volume 53 | cut -c 9-12)
+    muted=$(wpctl get-volume @DEFAULT_AUDIO_SINK@ | cut -c 15-19)
+    volume=$(wpctl get-volume @DEFAULT_AUDIO_SINK@ | cut -c 9-12)
     percentage=$(awk "BEGIN {print ($volume)*100}")
 
     perc=$(printf "%.0f\n" $percentage)
@@ -35,7 +35,7 @@ notify_user() {
 }
 
 inc_volume() {
-	wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+ && get_icon && notify_user
+	wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+ --limit 1 && get_icon && notify_user
 }
 
 dec_volume() {
